@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -18,7 +18,6 @@ jobs:
           pip download \
             --dest wheels \
             --only-binary=:all: \
-            --platform manylinux_2_28_x86_64 \
             --python-version 3.12 \
             --extra-index-url https://download.pytorch.org/whl/cpu \
             "numpy==1.26.4" torch gymnasium stable-baselines3
