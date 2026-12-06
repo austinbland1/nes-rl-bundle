@@ -1,6 +1,7 @@
 name: Build Offline RL Zip
 on:
-  workflow_dispatch:
+  push:
+    branches: ["**"]
 
 jobs:
   bundle:
@@ -11,7 +12,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Download all Linux x86_64 wheels
+      - name: Download wheels
         run: |
           mkdir -p wheels
           pip download \
@@ -20,9 +21,9 @@ jobs:
             --platform manylinux_2_28_x86_64 \
             --python-version 3.12 \
             --extra-index-url https://download.pytorch.org/whl/cpu \
-            "numpy==1.26.4" torch gymnasium stable-baselines3 cynes
+            "numpy==1.26.4" torch gymnasium stable-baselines3
 
-      - name: Upload single zip artifact
+      - name: Upload zip artifact
         uses: actions/upload-artifact@v4
         with:
           name: mint-nes-rl-wheels
